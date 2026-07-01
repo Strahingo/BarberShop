@@ -1,0 +1,133 @@
+﻿<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velja Barber</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Work+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#hero" aria-label="Velja Barber početna">Velja<span>Barber</span></a>
+      <nav aria-label="Glavna navigacija">
+        <a href="#booking">Zakazivanje</a>
+        <a href="#contact">Kontakt</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="hero" class="hero" aria-labelledby="pageTitle">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+          <source src="1000048883.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-stripes" aria-hidden="true"></div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">Urban cut studio</p>
+          <h1 id="pageTitle">Velja<br />Barber</h1>
+          <p class="lead">Čisto šišanje, tačan termin i bez čekanja. Izaberi vreme koje ti odgovara i dođi spreman.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#booking">Zakaži termin</a>
+            <a class="secondary-button" href="#contact">Kontakt</a>
+          </div>
+          <div class="hero-meta" aria-label="Informacije o salonu">
+            <span>10:00 &ndash; 20:00</span>
+            <span>Šišanje 30 min</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>ŠIŠANJE</span><span>&middot;</span><span>BRIJANJE</span><span>&middot;</span><span>FEJD</span><span>&middot;</span
+          ><span>ZAKAŽI ONLINE</span><span>&middot;</span><span>ŠIŠANJE</span><span>&middot;</span><span>BRIJANJE</span
+          ><span>&middot;</span><span>FEJD</span><span>&middot;</span><span>ZAKAŽI ONLINE</span><span>&middot;</span>
+        </div>
+      </div>
+
+      <section id="booking" class="section booking-section" aria-labelledby="bookingTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Zakazivanje termina</p>
+          <h2 id="bookingTitle">Nedeljni raspored</h2>
+          <p>Izaberi dan i termin, ostavi podatke i termin se upisuje direktno u Google kalendar.</p>
+        </div>
+
+        <div class="week-booking" aria-live="polite">
+          <div class="week-toolbar">
+            <button id="previousWeek" class="week-arrow" type="button" aria-label="Prethodna nedelja">&lt;</button>
+            <strong id="weekLabel"></strong>
+            <button id="nextWeek" class="week-arrow" type="button" aria-label="Sledeća nedelja">&gt;</button>
+          </div>
+
+          <div id="dayTabs" class="day-tabs" aria-label="Dani u nedelji"></div>
+
+          <div class="booking-content">
+            <div>
+              <div id="selectedDayLabel" class="selected-day-label"></div>
+              <div id="slotGrid" class="slot-grid"></div>
+            </div>
+
+            <aside class="booking-summary" aria-label="Zakazivanje izabranog termina">
+              <span>Izabrani termin</span>
+              <strong id="selectedSlotText">Nije izabran</strong>
+              <p>Popuni podatke i potvrdi. Ako je termin u međuvremenu zauzet, sistem će tražiti da izabereš drugi.</p>
+
+              <form id="bookingForm" class="booking-form">
+                <label>
+                  Ime i prezime
+                  <input id="customerName" name="name" autocomplete="name" required />
+                </label>
+                <label>
+                  Telefon
+                  <input id="customerPhone" name="phone" autocomplete="tel" required />
+                </label>
+                <label>
+                  Email
+                  <input id="customerEmail" name="email" type="email" autocomplete="email" required />
+                </label>
+                <button id="confirmBooking" class="calendar-button disabled" type="submit" disabled>
+                  Zakaži termin
+                </button>
+              </form>
+
+              <p id="bookingMessage" class="booking-message" role="status"></p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section contact-section" aria-labelledby="contactTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Kontakt</p>
+          <h2 id="contactTitle">Vidimo se u salonu</h2>
+        </div>
+
+        <div class="contact-grid">
+          <article>
+            <span>Telefon</span>
+            <a href="tel:+381653412008">+381 65 341 2008</a>
+          </article>
+          <article>
+            <span>Instagram</span>
+            <a href="https://www.instagram.com/velja_barber/" target="_blank" rel="noopener">@velja_barber</a>
+          </article>
+          <article>
+            <span>Adresa</span>
+            <strong>/</strong>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
